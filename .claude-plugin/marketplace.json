@@ -1,0 +1,12 @@
+{
+  "name": "tomtom",
+  "description": "Marketplace del plugin TomTom's.",
+  "owner": { "name": "Tomas Maspero" },
+  "plugins": [
+    {
+      "name": "tomtom",
+      "source": "./",
+      "description": "Flujo de trabajo atómico con Claude Code y GitHub Projects."
+    }
+  ]
+}

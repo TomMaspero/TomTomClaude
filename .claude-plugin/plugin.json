@@ -1,0 +1,8 @@
+{
+  "name": "tomtom",
+  "displayName": "TomTom's",
+  "description": "Flujo de trabajo atómico con Claude Code y GitHub Projects: backlog, refinamiento, implementación y revisión, un issue por sesión.",
+  "author": { "name": "Tomas Maspero" },
+  "repository": "https://github.com/TomMaspero/TomTomClaude",
+  "keywords": ["workflow", "github-projects", "issues"]
+}
