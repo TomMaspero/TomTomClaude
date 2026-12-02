@@ -29,10 +29,14 @@ docs/             flujo.md (diseño) y decisions/ (ADRs)
 - `claude --plugin-dir .`: prueba el plugin sin instalarlo. Ojo: reemplaza en silencio a la copia instalada con el mismo nombre.
 - `/reload-plugins`: recarga los plugins en la sesión.
 - `claude plugin list` y `claude plugin details tomtom`: estado de la instalación.
+- `bash scripts/item-move.sh <n> <Status>` (o `--field <clave> <opción>`): mueve un issue en el Project según `.claude/tomtom.json`.
+- `bash scripts/ready-issues.sh`: issues en Ready sin bloqueos ni sub-issues abiertos.
 
 ## Trampas conocidas
 
-- `gh project item-list` y `projectV2.items` devuelven 0 items en este Project: el item se lee desde el issue (`issue.projectItems` en GraphQL) y se edita con `gh project item-edit`.
+- `gh project item-list` y `projectV2.items` llegaron a devolver 0 items en este Project (el 2026-12-02 ya funcionaban). Los scripts no dependen de eso: leen el item desde el issue (`issue.projectItems` en GraphQL) y lo editan con `gh project item-edit`.
+- No hay `jq` instalado: los scripts leen JSON con el jq interno de `gh` (`gh api rate_limit --jq "$(cat f) | expr"`, ADR 0006). Es gojq: no tiene `keys_unsorted` y ordena las claves.
+- `issueDependenciesSummary.blockedBy` cuenta solo los bloqueos abiertos; `totalBlockedBy`, todos.
 - El workflow del Project no movió el #1 a Done al cerrarse: verificarlo y moverlo a mano si hace falta.
 - Con `version` fijada en `plugin.json`, la instalación desde GitHub no ve los cambios hasta que se sube. Hoy no se fija: cada commit de `main` cuenta como versión.
 - `claude plugin validate --strict` termina con código 1 por dos avisos que se aceptan: falta `version` (decisión de arriba) y `CLAUDE.md` en la raíz del plugin (la raíz del plugin es la del repo). Cualquier otro aviso es un error real.
