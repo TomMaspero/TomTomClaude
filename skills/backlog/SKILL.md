@@ -36,7 +36,8 @@ Para no duplicar, mirá lo que ya hay: `gh issue list -R <repo> --state all --li
 
 Partí los requisitos en issues chicos, cada uno con un objetivo entregable propio (apuntá a tamaño
 ≤ M; lo grande se parte al refinar). Mostrá una tabla: título, objetivo en una línea, requisito de
-origen y dependencias evidentes. Ordenalos para que cada uno ayude a los siguientes.
+origen, dependencias evidentes y Flujo propuesto (`lite` si es atómico, chico, sin decisiones
+abiertas y sin riesgo; si no, `full`). Ordenalos para que cada uno ayude a los siguientes.
 
 Pedí **un OK** con `AskUserQuestion` (crear todos, o ajustar la lista primero).
 
@@ -50,11 +51,12 @@ en un archivo del scratchpad:
 ```bash
 gh issue create -R <repo> --title "<título>" --body-file <archivo>
 bash "${CLAUDE_PLUGIN_ROOT}/scripts/item-move.sh" <m> Backlog
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/item-move.sh" <m> --field flow <lite|full>   # si la config tiene fields.flow
 ```
 
 Las dependencias evidentes, como bloqueo nativo: `gh issue edit <m> -R <repo> --add-blocked-by <k>`.
 
 ## 5. Cierre
 
-Lista de issues creados con su número y link. Sugerí seguir con `/tomtom:coordinate` para ordenarlos
-o con `/tomtom:refine <n>` para el primero.
+Lista de issues creados con su número y link. Sugerí seguir con `/tomtom:lite` para los `lite`,
+`/tomtom:coordinate` para ordenar el resto o `/tomtom:refine <n>` para el primero.

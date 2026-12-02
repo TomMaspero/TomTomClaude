@@ -3,7 +3,7 @@
 #
 # Uso:
 #   item-move.sh <n> <opción de Status>
-#   item-move.sh <n> --field <clave> <opción>      clave: status | priority | size | type
+#   item-move.sh <n> --field <clave> <opción>      clave: status | priority | size | type | flow
 #
 # Si el issue no está en el Project, lo agrega. Salida: "#4 Status: Backlog -> Ready".
 # Códigos: 0 ok, 1 uso o config, 2 issue inexistente, 3 falla de gh o de la API.

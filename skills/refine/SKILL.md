@@ -178,6 +178,8 @@ bash "${CLAUDE_PLUGIN_ROOT}/scripts/item-move.sh" <n> --field size <XS|S|M|L|XL>
 
   Si está vacío en el item del Project de la config, proponé el tipo (con las opciones de la config)
   y fijalo con `item-move.sh <n> --field type <tipo>`.
+- Flujo, si la config tiene `fields.flow`: proponé `lite` (atómico, chico, sin decisiones abiertas y
+  sin riesgo) o `full` y fijalo con `item-move.sh <n> --field flow <lite|full>`.
 - Priority no se toca: es de la coordinación.
 
 Mostrá la salida de cada llamada.

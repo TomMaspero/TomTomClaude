@@ -8,7 +8,7 @@
 #   repo              "<owner>/<repo>"
 #   project           { owner, number, id, url }
 #   fields.<clave>    { name, id, options: { "<nombre de opción>": "<option id>" } }
-#                     claves: status (obligatoria), priority, size, type
+#                     claves: status (obligatoria), priority, size, type, flow
 #   branchPattern     p. ej. "issue-{n}-{slug}"
 #   deliverablesPath  carpeta de entregables en modo docs, o null
 #
