@@ -1,0 +1,34 @@
+{
+  "mode": "code",
+  "repo": "TomMaspero/TomTomClaude",
+  "project": {
+    "owner": "TomMaspero",
+    "number": 6,
+    "id": "PVT_kwHOBVF_SM4BuR_r",
+    "url": "https://github.com/users/TomMaspero/projects/6"
+  },
+  "fields": {
+    "status": {
+      "name": "Status",
+      "id": "PVTSSF_lAHOBVF_SM4BuR_rzhsXPBw",
+      "options": { "Backlog": "f75ad846", "Ready": "e18bf179", "In progress": "47fc9ee4", "In review": "aba860b9", "Done": "98236657" }
+    },
+    "priority": {
+      "name": "Priority",
+      "id": "PVTSSF_lAHOBVF_SM4BuR_rzhsXPVw",
+      "options": { "P0": "79628723", "P1": "0a877460", "P2": "da944a9c" }
+    },
+    "size": {
+      "name": "Size",
+      "id": "PVTSSF_lAHOBVF_SM4BuR_rzhsXPV4",
+      "options": { "XS": "911790be", "S": "b277fb01", "M": "86db8eb3", "L": "853c8207", "XL": "2d0801e2" }
+    },
+    "type": {
+      "name": "Tipo",
+      "id": "PVTSSF_lAHOBVF_SM4BuR_rzhsXXAI",
+      "options": { "code": "c32e849b", "docs": "583ff584", "research": "a6827ef4", "infra": "8854e175" }
+    }
+  },
+  "branchPattern": "issue-{n}-{slug}",
+  "deliverablesPath": null
+}
