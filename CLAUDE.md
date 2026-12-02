@@ -33,7 +33,8 @@ docs/             flujo.md (diseño) y decisions/ (ADRs)
 ## Trampas conocidas
 
 - `gh project item-list` y `projectV2.items` devuelven 0 items en este Project: el item se lee desde el issue (`issue.projectItems` en GraphQL) y se edita con `gh project item-edit`.
-- El workflow del Project no movió el #1 a Done al cerrarse: verificarlo y moverlo a mano si hace falta.
+- Al mergear con squash, el cuerpo del commit tiene que incluir `Closes #n`. Con un `--body` propio sin la palabra clave, el issue no se cierra (pasó con #2 y #3), aunque el PR esté vinculado. El `(#n)` del título no cierra.
+- Después del merge, esperar unos segundos y comprobar que el issue se cerró y que el workflow "Item closed" lo pasó a Done. Mover a mano solo si no pasó, y avisarlo.
 - Con `version` fijada en `plugin.json`, la instalación desde GitHub no ve los cambios hasta que se sube. Hoy no se fija: cada commit de `main` cuenta como versión.
 - `claude plugin validate --strict` termina con código 1 por dos avisos que se aceptan: falta `version` (decisión de arriba) y `CLAUDE.md` en la raíz del plugin (la raíz del plugin es la del repo). Cualquier otro aviso es un error real.
 - Instalado desde la ruta local, el plugin no se lee en vivo: se copia a `~/.claude/plugins/cache/tomtom/tomtom/<sha de HEAD>`. Para ver cambios, usar `claude --plugin-dir .` o reinstalar.
