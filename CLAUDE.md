@@ -35,6 +35,7 @@ docs/             flujo.md (diseño) y decisions/ (ADRs)
 - `/tomtom:setup`: configura un proyecto con el flujo (Project, config, bloque de `CLAUDE.md`, plantillas de issue y carpetas de `docs/`).
 - `/tomtom:refine <n>` (o "refiná el #n"): refina un issue y lo pasa a Ready, sin tocar archivos del repo.
 - `/tomtom:implement <n>` (o "implementá el #n"): pasa un issue de Ready a In progress, lo implementa y lo deja en In review con su PR, sin mergear.
+- `/tomtom:review <n>` (o "revisá el #n"): hace la QA de un issue en In review leyendo el diff, arregla lo que falle si está en la rama del PR y, con OK, mergea (o commitea en `docs`) y comprueba que llegó a Done.
 - `/tomtom:coordinate` (o "qué sigue"): ordena un tramo del backlog, marca bloqueos y prioridades y da el comando de cada sesión.
 - `/tomtom:backlog` (o "armá el backlog"): genera issues crudos en Backlog desde `docs/requirements/`, con OK.
 
