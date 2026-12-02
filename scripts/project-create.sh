@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Crea el GitHub Project del flujo (Status, Priority, Size y Tipo con sus opciones), lo vincula
+# Crea el GitHub Project del flujo (Status, Priority, Size, Tipo y Flujo con sus opciones), lo vincula
 # al repo y escribe la config .claude/tomtom.json. Con --from, no crea nada: escribe la config de
 # un Project que ya existe.
 #
@@ -53,7 +53,7 @@ if [[ -z $from ]]; then
   gh api graphql --silent -f query="mutation{updateProjectV2Field(input:{fieldId:\"$status_id\",singleSelectOptions:$opts}){clientMutationId}}" ||
     die 3 "no pude fijar las opciones de Status"
 
-  for f in "Priority:P0,P1,P2" "Size:XS,S,M,L,XL" "Tipo:code,docs,research,infra"; do
+  for f in "Priority:P0,P1,P2" "Size:XS,S,M,L,XL" "Tipo:code,docs,research,infra" "Flujo:lite,full"; do
     gh project field-create "$number" --owner "$owner" --name "${f%%:*}" --data-type SINGLE_SELECT \
       --single-select-options "${f#*:}" >/dev/null || die 3 "no pude crear el campo ${f%%:*}"
   done
@@ -71,7 +71,7 @@ mkdir -p "$(dirname "$out")"
 gh project field-list "$number" --owner "$owner" --format json --jq "
   def f(\$n): (.fields[] | select(.name == \$n) | {name, id, options: (.options | map({(.name): .id}) | add)}) // null;
   {mode: \"$mode\", repo: \"$repo\", project: $proj,
-   fields: ({status: f(\"Status\"), priority: f(\"Priority\"), size: f(\"Size\"), type: f(\"Tipo\")} | with_entries(select(.value != null))),
+   fields: ({status: f(\"Status\"), priority: f(\"Priority\"), size: f(\"Size\"), type: f(\"Tipo\"), flow: f(\"Flujo\")} | with_entries(select(.value != null))),
    branchPattern: \"issue-{n}-{slug}\", deliverablesPath: null}" >"$out" ||
   { rm -f "$out"; die 3 "no pude leer los campos del Project $number"; }
 

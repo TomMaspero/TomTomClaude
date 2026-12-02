@@ -28,6 +28,9 @@ En la raíz del repo del proyecto:
 | `/tomtom:refine <n>` | Refina un issue y lo pasa a Ready. |
 | `/tomtom:implement <n>` | Lo implementa y lo deja en In review con su PR (o los archivos, en modo `docs`). |
 | `/tomtom:review <n>` | QA, arreglos, merge con OK y chequeo de Done. |
+| `/tomtom:lite [n ...]` | Camino corto para issues simples (Flujo = `lite`): implementa, mergea y comprueba Done sin refinar. |
+
+**Cuándo usar cada camino:** `lite` para lo atómico, chico y sin decisiones abiertas; el resto, `full` (refine → implement → review). Lo decide el campo Flujo del Project, que proponen `backlog` y `refine`.
 
 Cada skill también se dispara en lenguaje natural ("refiná el #7", "qué sigue", "revisá el #7").
 

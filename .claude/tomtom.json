@@ -27,6 +27,11 @@
       "name": "Tipo",
       "id": "PVTSSF_lAHOBVF_SM4BuR_rzhsXXAI",
       "options": { "code": "c32e849b", "docs": "583ff584", "research": "a6827ef4", "infra": "8854e175" }
+    },
+    "flow": {
+      "name": "Flujo",
+      "id": "PVTSSF_lAHOBVF_SM4BuR_rzhsY8PI",
+      "options": { "lite": "efbf1164", "full": "abc48ef4" }
     }
   },
   "branchPattern": "issue-{n}-{slug}",
