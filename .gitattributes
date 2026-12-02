@@ -1,0 +1,2 @@
+# Finales de línea LF en el repo: los scripts del plugin van a ser bash y con CRLF fallan en Git Bash.
+* text=auto eol=lf
