@@ -32,6 +32,7 @@ docs/             flujo.md (diseño) y decisions/ (ADRs)
 - `bash scripts/item-move.sh <n> <Status>` (o `--field <clave> <opción>`): mueve un issue en el Project según `.claude/tomtom.json`.
 - `bash scripts/ready-issues.sh`: issues en Ready sin bloqueos ni sub-issues abiertos.
 - `/tomtom:refine <n>` (o "refiná el #n"): refina un issue y lo pasa a Ready, sin tocar archivos del repo.
+- `/tomtom:implement <n>` (o "implementá el #n"): pasa un issue de Ready a In progress, lo implementa y lo deja en In review con su PR, sin mergear.
 
 ## Trampas conocidas
 
