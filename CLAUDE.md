@@ -29,12 +29,16 @@ docs/             flujo.md (diseño) y decisions/ (ADRs)
 - `claude --plugin-dir .`: prueba el plugin sin instalarlo. Ojo: reemplaza en silencio a la copia instalada con el mismo nombre.
 - `/reload-plugins`: recarga los plugins en la sesión.
 - `claude plugin list` y `claude plugin details tomtom`: estado de la instalación.
+- `bash scripts/item-move.sh <n> <Status>` (o `--field <clave> <opción>`): mueve un issue en el Project según `.claude/tomtom.json`.
+- `bash scripts/ready-issues.sh`: issues en Ready sin bloqueos ni sub-issues abiertos.
 
 ## Trampas conocidas
 
-- `gh project item-list` y `projectV2.items` devuelven 0 items en este Project: el item se lee desde el issue (`issue.projectItems` en GraphQL) y se edita con `gh project item-edit`.
-- Al mergear con squash, el cuerpo del commit tiene que incluir `Closes #n`. Con un `--body` propio sin la palabra clave, el issue no se cierra (pasó con #2 y #3), aunque el PR esté vinculado. El `(#n)` del título no cierra.
-- Después del merge, esperar unos segundos y comprobar que el issue se cerró y que el workflow "Item closed" lo pasó a Done. Mover a mano solo si no pasó, y avisarlo.
+- `gh project item-list` y `projectV2.items` llegaron a devolver 0 items en este Project (el 2026-12-02 ya funcionaban). Los scripts no dependen de eso: leen el item desde el issue (`issue.projectItems` en GraphQL) y lo editan con `gh project item-edit`.
+- No hay `jq` instalado: los scripts leen JSON con el jq interno de `gh` (`gh api rate_limit --jq "$(cat f) | expr"`, ADR 0006). Es gojq: no tiene `keys_unsorted` y ordena las claves.
+- `issueDependenciesSummary.blockedBy` cuenta solo los bloqueos abiertos; `totalBlockedBy`, todos.
+- Al mergear con squash, el cuerpo del commit tiene que incluir `Closes #n`. Con un `--body` propio sin la palabra clave, el issue no se cierra (pasó con #2 y #3), aunque el PR esté vinculado. El `(#n)` del título no cierra. Con la palabra clave (#1, #4), se cierra al instante.
+- El workflow "Item closed" del Project no está moviendo los issues a Done (el #4 se cerró solo y quedó en In review). Después del merge, comprobar el estado y, si no pasó a Done, moverlo a mano y avisarlo.
 - Con `version` fijada en `plugin.json`, la instalación desde GitHub no ve los cambios hasta que se sube. Hoy no se fija: cada commit de `main` cuenta como versión.
 - `claude plugin validate --strict` termina con código 1 por dos avisos que se aceptan: falta `version` (decisión de arriba) y `CLAUDE.md` en la raíz del plugin (la raíz del plugin es la del repo). Cualquier otro aviso es un error real.
 - Instalado desde la ruta local, el plugin no se lee en vivo: se copia a `~/.claude/plugins/cache/tomtom/tomtom/<sha de HEAD>`. Para ver cambios, usar `claude --plugin-dir .` o reinstalar.
