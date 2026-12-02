@@ -1,0 +1,32 @@
+# {{project_name}}
+
+<!-- Una línea: qué es el proyecto y para quién. -->
+
+<!-- tomtom:start -->
+<!-- Este bloque lo mantiene tomtom:setup. No se edita a mano: los cambios se pierden al actualizarlo. -->
+## Flujo de trabajo (TomTom's)
+
+- Repo `{{repo}}`, modo `{{mode}}`, tablero: Project {{project_number}} ({{project_url}}).
+- Estados: Backlog → Ready → In progress → In review → Done.
+- Un issue por sesión. Se refina (`tomtom:refine`) antes de implementar (`tomtom:implement`), por defecto en sesiones distintas, y se revisa con `tomtom:review`.
+- El issue refinado se sostiene solo: si la implementación pregunta algo ya decidido, el refinamiento quedó corto.
+- Lo que aparece durante la implementación va como issue nuevo a Backlog; no agranda el issue actual.
+- Las decisiones transversales van a un ADR en `docs/decisions/`; lo aprendido vuelve a este archivo.
+- La config del flujo (IDs del Project) está en `.claude/tomtom.json`.
+<!-- tomtom:end -->
+
+## Arquitectura
+
+<!-- Las piezas principales del proyecto, dónde vive cada una y cómo se conectan. -->
+
+## Comandos
+
+<!-- Comandos exactos para compilar, probar, correr y desplegar, con lo que se espera de cada uno. -->
+
+## Convenciones
+
+<!-- Estilo, nombres, idioma, estructura de commits y PRs: lo que no se deduce del código. -->
+
+## Trampas conocidas
+
+<!-- Lo aprendido que no es obvio: comportamientos raros, errores ya resueltos y cómo evitarlos. -->
