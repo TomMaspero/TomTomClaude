@@ -31,6 +31,7 @@ docs/             flujo.md (diseño) y decisions/ (ADRs)
 - `claude plugin list` y `claude plugin details tomtom`: estado de la instalación.
 - `bash scripts/item-move.sh <n> <Status>` (o `--field <clave> <opción>`): mueve un issue en el Project según `.claude/tomtom.json`.
 - `bash scripts/ready-issues.sh`: issues en Ready sin bloqueos ni sub-issues abiertos.
+- `/tomtom:refine <n>` (o "refiná el #n"): refina un issue y lo pasa a Ready, sin tocar archivos del repo.
 
 ## Trampas conocidas
 
