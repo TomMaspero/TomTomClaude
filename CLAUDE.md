@@ -31,6 +31,8 @@ docs/             flujo.md (diseño) y decisions/ (ADRs)
 - `claude plugin list` y `claude plugin details tomtom`: estado de la instalación.
 - `bash scripts/item-move.sh <n> <Status>` (o `--field <clave> <opción>`): mueve un issue en el Project según `.claude/tomtom.json`.
 - `bash scripts/ready-issues.sh`: issues en Ready sin bloqueos ni sub-issues abiertos.
+- `bash scripts/project-create.sh <owner/repo> [--mode code|docs]` (o `--from <número>`): crea el Project con sus campos, lo vincula y escribe `.claude/tomtom.json`; con `--from`, solo la config.
+- `/tomtom:setup`: configura un proyecto con el flujo (Project, config, bloque de `CLAUDE.md`, plantillas de issue y carpetas de `docs/`).
 - `/tomtom:refine <n>` (o "refiná el #n"): refina un issue y lo pasa a Ready, sin tocar archivos del repo.
 - `/tomtom:implement <n>` (o "implementá el #n"): pasa un issue de Ready a In progress, lo implementa y lo deja en In review con su PR, sin mergear.
 - `/tomtom:coordinate` (o "qué sigue"): ordena un tramo del backlog, marca bloqueos y prioridades y da el comando de cada sesión.
